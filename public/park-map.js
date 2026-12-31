@@ -5,21 +5,26 @@
   const dialog = get('dialog'), plan = get('.walk-scroll'), planButton = get('.walk-scroll button');
   const site = 'https://mp.weixin.qq.com/s/GaAUgXg8Lq_qxRptGoBHhg';
   const areas = [
-    {name:'卡夫卡绿洲', x:240, y:176},
-    {name:'晒场', x:225, y:370},
+    {name:'卡夫卡绿洲', x:240, y:172},
+    {name:'幸福食堂', x:347, y:490},
+    {name:'9号仓库', x:667, y:174},
+    {name:'晒场', x:208, y:353},
     {name:'友友花园', x:814, y:504}
   ];
-  // 照片沿用原文件。frame 为显示范围（原图中的左、上、宽度百分比），统一按 16:9 取景。
+  const oasis = '图片 © 2026 玩摄堂';
   const scenes = [
-    {area:0, src:'assets/burger.jpg', frame:[29.7,56.8,46], credit:'玩摄堂', title:'汉堡店的窗口', note:'一扇长窗朝着院子打开。窗下的红墙上，用白漆写着大大的“BURGERS”。'},
-    {area:0, src:'assets/atrium.jpg', frame:[14,0,70], credit:'玩摄堂', title:'抬头看中庭', note:'灯串从横梁下穿过，几篮绿植悬在半空。阳光透过顶棚，照进了中庭。'},
-    {area:0, src:'assets/ledge.png', frame:[0,7,100], title:'长在柱子上的桌子', note:'一条橙色绑带把木桌固定在水泥柱上。柱子上还写着“小狗请坐”。'},
-    {area:0, src:'assets/passage.jpg', frame:[9,56.8,46], credit:'玩摄堂', title:'连廊下的红墙', note:'从草坪这边望过去，红色店面和一丛绿植并排藏在白色立柱后。'},
-    {area:0, src:'assets/banner.jpg', title:'从草坪望进去', note:'两根白柱之间挂起了“看不见的餐桌”活动海报，左侧露出一角红色店面。'},
-    {area:1, src:'assets/dance.jpg', title:'草坪上的舞会', note:'海报前的这块草地上，大人和孩子跟着音乐跳起舞来。'},
-    {area:1, src:'assets/lawn.jpg', title:'牵手围成一圈', note:'草坪边搭起了白帐篷，参加身体剧场的人们在帐篷前手拉手围成一圈。'},
-    {area:2, src:'assets/exhibit.jpg', title:'楼下的露天展览', note:'草坪边挂起一排展板。越过展板往上看，就是居民家的阳台和窗户。'},
-    {area:2, src:'assets/poster.jpg', frame:[0,17,100], title:'走近一张展板', note:'从家里的饭桌到街边的小摊，展板用一幅幅小画讲述人们在哪里吃饭。'}
+    {area:0, src:'assets/oasis-court.webp', credit:oasis, title:'中庭里的座位', note:'横梁间牵着灯串，绿植和网兜悬在半空。几把折叠椅围着一张矮桌。'},
+    {area:0, src:'assets/oasis-window.webp', credit:oasis, title:'汉堡店的窗口', note:'汉堡店的长窗朝着中庭打开。窗下的红墙上，用白漆写着“BURGERS”。'},
+    {area:0, src:'assets/oasis-bridge.webp', credit:oasis, title:'从草坪望向连廊', note:'白色连廊横跨中庭。隔着草坪，能看见立柱后那面红墙和窗边的绿植。'},
+    {area:1, src:'assets/meal-entry.jpg', focus:'50% 23%', credit:'', title:'树下的食堂入口', note:'食堂入口的木平台绕着树干铺开，斑驳的树影落在“幸福食堂”的招牌上。'},
+    {area:1, src:'assets/canteen.jpg', focus:'50% 25%', credit:'', title:'玻璃门上的提示', note:'玻璃门上写着午餐和晚餐的供应时间，也标明了自选称重的价格和老年人享受的折扣。'},
+    {area:1, src:'assets/meal-hall.jpg', focus:'50% 54%', credit:'', title:'走进用餐区', note:'小圆桌沿着橙色长椅排开。再往里走，几级台阶连着靠窗的一排座位。'},
+    {area:2, src:'assets/community-hall.webp', credit:'画面来源　微山', title:'新建的社区活动中心', note:'两棵原有的大树被保留下来，枝叶从白色外墙上方探出。一楼的落地窗外，摆着几张木桌和椅子。'},
+    {area:3, src:'assets/banner.jpg', title:'草坪边的活动海报', note:'两根白柱之间挂起了“看不见的餐桌”活动海报，左侧露出一角红色店面。'},
+    {area:3, src:'assets/dance.jpg', title:'草坪上的舞会', note:'海报前的这块草地上，大人和孩子跟着音乐跳起舞来。'},
+    {area:3, src:'assets/lawn.jpg', title:'牵手围成一圈', note:'草坪边搭起了白帐篷，参加身体剧场的人们在帐篷前手拉手围成一圈。'},
+    {area:4, src:'assets/exhibit.jpg', title:'楼下的露天展览', note:'草坪边挂起一排展板。越过展板往上看，就是居民家的阳台和窗户。'},
+    {area:4, src:'assets/poster.jpg', frame:[0,17,100], title:'走近一张展板', note:'从家里的饭桌到街边的小摊，展板用一幅幅小画讲述人们在哪里吃饭。'}
   ];
   const camera = '<svg viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>';
   let index = 0, mode = 'photo';
@@ -29,6 +34,7 @@
     b.innerHTML = camera + name;
     b.style.left = x / 12.8 + '%';
     b.style.top = (y - 70) / 6.5 + '%';
+    b.dataset.area = id;
     b.title = '查看' + name + '实景';
     b.onclick = () => {
       const next = scenes[index].area === id && scenes[index+1]?.area === id ? index+1 : scenes.findIndex(s => s.area === id);
@@ -52,10 +58,12 @@
     get('.walk-description').textContent = scene.note;
     get('.walk-photo').setAttribute('aria-label','放大实景图，' + label);
     get('.walk-bar strong').textContent = label;
+    dialog.classList.toggle('walk-portrait', !!scene.focus);
     all('.walk-frame').forEach(el => {
       const img = new Image();
-      img.alt = scene.title;
-      img.loading = 'lazy';
+      img.alt = label;
+      img.loading = dialog.open ? 'eager' : 'lazy';
+      if (scene.focus) img.style.objectPosition = scene.focus;
       if (scene.frame) {
         const [x,y,w] = scene.frame;
         img.style.width = 10000/w + '%';
@@ -67,7 +75,11 @@
     });
     all('.walk-controls span').forEach(el => el.textContent = String(index+1).padStart(2,'0') + ' / ' + String(scenes.length).padStart(2,'0'));
     all('.walk-credit').forEach(el => {
-      el.innerHTML = scene.credit ? '图片 © 2026 ' + scene.credit + '（局部）' :
+      if (scene.credit !== undefined) {
+        el.textContent = scene.credit;
+        return;
+      }
+      el.innerHTML =
         '图源　<a href="' + site + '" target="_blank" rel="noopener noreferrer">微山weshare · 看不见的“餐桌” ↗</a>';
     });
   }
@@ -80,9 +92,10 @@
     dialog.classList.toggle('plan-open',isPlan);
     if (isPlan) {
       get('.walk-bar strong').textContent = '微山·66 公园平面图';
+      dialog.classList.remove('walk-portrait');
       planButton.classList.remove('enlarged');
       planButton.setAttribute('aria-label','放大平面图');
-      get('.walk-bottom .walk-credit').textContent = '点图放大，滑动查看细节';
+      get('.walk-bottom .walk-credit').textContent = '原图中“搭把手”处为幸福食堂，9号仓库为社区活动中心';
     } else show(index);
     dialog.showModal();
     if (isPlan) plan.scrollTo(0,0);
@@ -93,7 +106,7 @@
     const y = e.detail ? (e.clientY-box.top)/box.height : .5;
     const enlarged = planButton.classList.toggle('enlarged');
     planButton.setAttribute('aria-label', enlarged ? '缩小平面图' : '放大平面图');
-    get('.walk-bottom .walk-credit').textContent = enlarged ? '滑动查看细节，再点一次还原' : '点图放大，滑动查看细节';
+    get('.walk-bottom .walk-credit').textContent = enlarged ? '滑动查看细节，再点一次还原' : '原图中“搭把手”处为幸福食堂，9号仓库为社区活动中心';
     plan.scrollTo(x * planButton.offsetWidth - plan.clientWidth/2,y * planButton.offsetHeight - plan.clientHeight/2);
   };
   get('.see-plan').onclick = () => open('plan');

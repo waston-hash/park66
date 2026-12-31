@@ -16,7 +16,7 @@
 .walk-view{display:grid;grid-template-columns:65% 1fr;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border-radius:0 0 9px 9px;overflow:hidden}
 .walk-photo,.walk-full{position:relative;touch-action:pan-y pinch-zoom;display:block;cursor:zoom-in;align-self:center}
 .walk-frame{display:block;aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;background:#d4c8ac}
-.walk-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;max-width:none}
+.walk-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;max-width:none}
 .walk-frame .walk-detail{height:auto}
 .walk-photo:focus-visible{outline-offset:-4px;z-index:1}
 .walk-zoom{display:grid;place-items:center;position:absolute;right:11px;bottom:11px;background:#0c261fc2;color:white;border-radius:50%;width:38px;height:38px}
@@ -69,3 +69,21 @@
  .walk-pins button{font-size:11px;gap:3px;padding:0 6px;min-height:30px}
 }
 @media print{#park-map{break-inside:avoid}.walk-controls,.walk-zoom,.walk-hint,.see-plan{display:none}.walk-plan{print-color-adjust:exact}}
+
+.walk-full .walk-frame:not(:has(.walk-detail)){aspect-ratio:auto;background:var(--panel)}
+.walk-full .walk-frame img:not(.walk-detail){height:auto;max-height:calc(92dvh - 150px);object-fit:contain;object-position:center!important}
+#park-map .walk-dialog.walk-portrait{width:min(94vw,max(370px,calc((92dvh - 150px) * .75)))}
+.walk-credit:empty{display:none!important}
+.walk-bottom:has(.walk-credit:empty){justify-content:center}
+@container(max-width:520px){
+ .walk-pins button[data-area="1"]{top:72%!important;left:28%!important}
+ .walk-pins button[data-area="3"]{top:41%!important;left:14%!important}
+ .walk-pins button[data-area="0"]{top:12%!important}
+ .walk-pins button[data-area="2"]{left:54%!important}
+ .walk-pins button:after{inset:-2px}
+}
+@container(max-width:355px){
+ .walk-pins button[data-area="2"]{left:57%!important}
+ .walk-pins button[data-area="1"]{top:75%!important}
+ .walk-bar strong{font-size:14px}
+}
