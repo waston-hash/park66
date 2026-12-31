@@ -1,0 +1,71 @@
+#park-map{scroll-margin-top:calc(var(--head) + 16px);border-block:1px solid var(--line);padding:16px 0 12px;margin:2.1em 0 1.8em;letter-spacing:normal;color:var(--ink);font:16px/1.55 var(--sans);container-type:inline-size}
+#park-map svg:not(.walk-art){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:19px}
+.walk-head,.walk-bar,.walk-bottom,#park-map figcaption,.walk-controls{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.walk-head strong,.walk-title{font:700 24px/1.4 var(--serif);color:var(--title);letter-spacing:.04em}
+.see-plan{gap:6px;color:var(--ink);font-size:14px}
+.walk-hint{color:var(--quiet);font-size:14px;margin:1px 0 14px}
+.walk-plan{position:relative;border-radius:9px 9px 0 0;isolation:isolate;background-color:#f3eedf;background-image:radial-gradient(#a1956a2c .75px,transparent .93px);background-size:10px 10px}
+.walk-art{width:100%;height:auto;display:block;max-height:355px}
+.walk-art .roofs{filter:drop-shadow(4px 7px 0 #54462b22)}
+.walk-pins{position:absolute;inset:0;max-width:699px;margin:auto}
+.walk-pins button{position:absolute;transform:translate(-50%,-50%);border-radius:28px;background:#fffdf6;color:#194b3b;font:600 clamp(11px,2.32cqw,15px)/1 var(--sans);padding:0 clamp(7px,1.8cqw,14px);gap:.42em;white-space:nowrap;border:1.5px solid #275847;box-shadow:0 3px 8px #243d3240;transition:background .18s,box-shadow .18s;min-height:clamp(32px,7cqw,42px)}
+.walk-pins button:after{content:"";position:absolute;inset:-6px -3px;border-radius:32px}
+.walk-pins button[aria-pressed=true]{color:white;background:#ac4725;border-color:white;box-shadow:0 0 0 5px #c454282b,0 4px 10px #6a372d61}
+.walk-pins button:hover{box-shadow:0 0 0 5px #69864940,0 4px 8px #243d3240}
+#park-map .walk-pins svg{width:1.22em}
+.walk-view{display:grid;grid-template-columns:65% 1fr;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border-radius:0 0 9px 9px;overflow:hidden}
+.walk-photo,.walk-full{position:relative;touch-action:pan-y pinch-zoom;display:block;cursor:zoom-in;align-self:center}
+.walk-frame{display:block;aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;background:#d4c8ac}
+.walk-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none;max-width:none}
+.walk-frame .walk-detail{height:auto}
+.walk-photo:focus-visible{outline-offset:-4px;z-index:1}
+.walk-zoom{display:grid;place-items:center;position:absolute;right:11px;bottom:11px;background:#0c261fc2;color:white;border-radius:50%;width:38px;height:38px}
+.walk-info{padding:clamp(14px,3cqw,24px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.walk-location{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.08em}
+.walk-title{display:block;font-size:clamp(18px,3.1cqw,23px);margin:6px 0 11px}
+.walk-description{font:15px/1.8 var(--reading);text-align:justify}
+.walk-controls{gap:8px;font:14px/1 var(--sans);color:var(--quiet);font-variant-numeric:tabular-nums;white-space:nowrap}
+.walk-controls button,.walk-close{border-radius:50%;border:1px solid var(--line);color:var(--title)}
+.walk-controls button:hover,.walk-close:hover{background:var(--green);color:white}
+#park-map figcaption{flex-wrap:wrap;gap:2px 10px;font-size:12px}
+.walk-credit a{text-decoration:underline;text-underline-offset:3px}
+.walk-credit a:hover{color:var(--accent)}
+#park-map .walk-dialog{padding:0;width:min(94vw,1090px,calc((100dvh - 155px) * 1.777));border:0;max-height:94dvh;border-radius:12px}
+#park-map .plan-open{width:min(96vw,1280px)}
+.walk-bar,.walk-bottom{padding:10px 15px}
+.walk-bar strong{font:700 18px/1.5 var(--serif)}
+.walk-bottom{font-size:13px;color:var(--quiet)}
+.walk-full{cursor:default}
+.walk-full .walk-frame{margin:auto}
+.walk-scroll{overflow:auto;max-height:calc(92dvh - 116px);background:white;overscroll-behavior:contain}
+.walk-scroll button,.walk-scroll img{display:block;width:100%;cursor:zoom-in}
+.walk-scroll .enlarged{width:max(1280px,160%)}
+.walk-scroll .enlarged img{cursor:zoom-out}
+[data-theme=night] .walk-plan{background-color:#c2c6ae}
+[data-theme=night] .walk-art{filter:brightness(.84)}
+@container (max-width:615px){
+ .walk-head strong{font-size:21px}
+ .walk-view{display:block}
+ .walk-info{padding:14px 16px;position:relative;gap:0}
+ .walk-info .walk-controls{position:absolute;right:12px;top:8px;gap:6px;font-size:12px}
+ .walk-location{display:flex;align-items:center;height:30px;font-size:13px}
+ .walk-title{margin:9px 0 5px;font-size:20px}
+ .walk-description{font-size:14px;min-height:3.6em}
+ .walk-hint,.see-plan{font-size:12px}
+ .walk-hint{margin:0 0 12px}
+ #park-map .see-plan svg{width:16px}
+ .walk-plan{padding:12px 0}
+ .walk-pins{inset:12px 0}
+ .walk-bar strong{font-size:16px}
+ #park-map figcaption{display:block}
+ #park-map figcaption span{display:block}
+ .walk-bottom{flex-wrap:wrap;justify-content:center;gap:9px}
+ .walk-bottom .walk-controls{width:100%;justify-content:space-evenly;order:-1}
+ .walk-zoom{width:32px;height:32px}
+}
+@container (max-width:360px){
+ .walk-head strong{font-size:19px}
+ .walk-hint{font-size:12px}
+ .walk-pins button{font-size:11px;gap:3px;padding:0 6px;min-height:30px}
+}
+@media print{#park-map{break-inside:avoid}.walk-controls,.walk-zoom,.walk-hint,.see-plan{display:none}.walk-plan{print-color-adjust:exact}}
