@@ -9,7 +9,8 @@
     {name:'幸福食堂', x:347, y:490},
     {name:'9号仓库', x:667, y:174},
     {name:'晒场', x:208, y:353},
-    {name:'友友花园', x:814, y:504}
+    {name:'友友花园', x:814, y:504},
+    {name:'弹珠街', x:902, y:341}
   ];
   const oasis = '图片 © 2026 玩摄堂';
   const scenes = [
@@ -20,11 +21,12 @@
     {area:1, src:'assets/canteen.jpg', focus:'50% 25%', credit:'', title:'玻璃门上的提示', note:'玻璃门上写着午餐和晚餐的供应时间，也标明了自选称重的价格和老年人享受的折扣。'},
     {area:1, src:'assets/meal-hall.jpg', focus:'50% 54%', credit:'', title:'走进用餐区', note:'小圆桌沿着橙色长椅排开。再往里走，几级台阶连着靠窗的一排座位。'},
     {area:2, src:'assets/community-hall.webp', credit:'画面来源　微山', title:'新建的社区活动中心', note:'两棵原有的大树被保留下来，枝叶从白色外墙上方探出。一楼的落地窗外，摆着几张木桌和椅子。'},
-    {area:3, src:'assets/banner.jpg', title:'草坪边的活动海报', note:'两根白柱之间挂起了“看不见的餐桌”活动海报，左侧露出一角红色店面。'},
-    {area:3, src:'assets/dance.jpg', title:'草坪上的舞会', note:'海报前的这块草地上，大人和孩子跟着音乐跳起舞来。'},
-    {area:3, src:'assets/lawn.jpg', title:'牵手围成一圈', note:'草坪边搭起了白帐篷，参加身体剧场的人们在帐篷前手拉手围成一圈。'},
-    {area:4, src:'assets/exhibit.jpg', title:'楼下的露天展览', note:'草坪边挂起一排展板。越过展板往上看，就是居民家的阳台和窗户。'},
-    {area:4, src:'assets/poster.jpg', frame:[0,17,100], title:'走近一张展板', note:'从家里的饭桌到街边的小摊，展板用一幅幅小画讲述人们在哪里吃饭。'}
+    {area:3, src:'assets/dance.jpg', title:'草坪上的舞会', note:'“晒场”就是卡夫卡绿洲旁的这片草坪。音乐响起，大人和孩子在草坪上围成一圈，跟着节拍跳起舞来。'},
+    {area:4, src:'assets/youyou-sign.webp', focus:'50% 32%', credit:'', title:'树下的签名牌', note:'树下的白色牌子上记着花园的共创日期——2024年10月20日。一个个签名挨在一起，有人还在名字旁画了颗心。'},
+    {area:5, src:'assets/marble-flower.webp', focus:'50% 21%', credit:'', title:'小山制造', note:'沿着弹珠街走，居民楼一层开着好几家小店。小山制造的玻璃窗里摆着高低不一的花器，门边是一大束干花。'},
+    {area:5, src:'assets/marble-craft.webp', focus:'50% 61%', credit:'', title:'木门里的手作空间', note:'木框玻璃门向外敞着。门边的仙人掌旁，立着一块写有“手作空间”和“器物店”的小木牌。'},
+    {area:5, src:'assets/marble-studio.webp', preview:'50% 0%', credit:'', title:'Studio L.', note:'这家店把手帐的用法写在了玻璃窗上。透过一行行白色的字，能看见成摞的本子和一整面陈列架。'},
+    {area:5, src:'assets/marble-toys.webp', focus:'50% 13%', credit:'', title:'巴沙鱼玩具商店', note:'临窗的灯箱上写着“Die-Cast Toys”。下方的货架上，一盒盒玩具小车排得整整齐齐。'}
   ];
   const camera = '<svg viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>';
   let index = 0, mode = 'photo';
@@ -63,25 +65,15 @@
       const img = new Image();
       img.alt = label;
       img.loading = dialog.open ? 'eager' : 'lazy';
-      if (scene.focus) img.style.objectPosition = scene.focus;
-      if (scene.frame) {
-        const [x,y,w] = scene.frame;
-        img.style.width = 10000/w + '%';
-        img.style.transform = 'translate(-' + x + '%, -' + y + '%)';
-        img.className = 'walk-detail';
-      }
+      if (scene.focus || scene.preview) img.style.objectPosition = scene.focus || scene.preview;
       img.src = scene.src;
       el.replaceChildren(img);
     });
     all('.walk-controls span').forEach(el => el.textContent = String(index+1).padStart(2,'0') + ' / ' + String(scenes.length).padStart(2,'0'));
-    all('.walk-credit').forEach(el => {
-      if (scene.credit !== undefined) {
-        el.textContent = scene.credit;
-        return;
-      }
-      el.innerHTML =
+    const el = get('.walk-bottom .walk-credit');
+    if (scene.credit !== undefined) el.textContent = scene.credit;
+    else el.innerHTML =
         '图源　<a href="' + site + '" target="_blank" rel="noopener noreferrer">微山weshare · 看不见的“餐桌” ↗</a>';
-    });
   }
   function open(kind) {
     mode = kind;
