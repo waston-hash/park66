@@ -21,12 +21,12 @@
     {area:1, src:'assets/canteen.jpg', focus:'50% 25%', credit:'', title:'玻璃门上的提示', note:'玻璃门上写着午餐和晚餐的供应时间，也标明了自选称重的价格和老年人享受的折扣。'},
     {area:1, src:'assets/meal-hall.jpg', focus:'50% 54%', credit:'', title:'走进用餐区', note:'小圆桌沿着橙色长椅排开。再往里走，几级台阶连着靠窗的一排座位。'},
     {area:2, src:'assets/community-hall.webp', credit:'画面来源　微山', title:'新建的社区活动中心', note:'两棵原有的大树被保留下来，枝叶从白色外墙上方探出。一楼的落地窗外，摆着几张木桌和椅子。'},
-    {area:3, src:'assets/dance.jpg', title:'草坪上的舞会', note:'“晒场”就是卡夫卡绿洲旁的这片草坪。音乐响起，大人和孩子在草坪上围成一圈，跟着节拍跳起舞来。'},
-    {area:4, src:'assets/youyou-sign.webp', focus:'50% 32%', credit:'', title:'树下的签名牌', note:'树下的白色牌子上记着花园的共创日期——2024年10月20日。一个个签名挨在一起，有人还在名字旁画了颗心。'},
+    {area:3, src:'assets/dance.jpg?v=map7', title:'草坪上的舞会', note:'“晒场”就是卡夫卡绿洲旁的这片草坪。音乐响起，大人和孩子在草坪上围成一圈，跟着节拍跳起舞来。'},
+    {area:4, src:'assets/youyou-sign.webp', focus:'50% 32%', credit:'', title:'树下的签名牌', note:'树下的白色牌子上记着花园的共创日期——2024年10月20日。一个个签名挨在一起。'},
     {area:5, src:'assets/marble-flower.webp', focus:'50% 21%', credit:'', title:'小山制造', note:'沿着弹珠街走，居民楼一层开着好几家小店。小山制造的玻璃窗里摆着高低不一的花器，门边是一大束干花。'},
-    {area:5, src:'assets/marble-craft.webp', focus:'50% 61%', credit:'', title:'木门里的手作空间', note:'木框玻璃门向外敞着。门边的仙人掌旁，立着一块写有“手作空间”和“器物店”的小木牌。'},
+    {area:5, src:'assets/marble-craft.webp', focus:'50% 61%', credit:'', title:'拾野云山', note:'木框玻璃门向外敞着。门边的仙人掌旁，立着一块写有“手作空间”和“器物店”的小木牌。'},
     {area:5, src:'assets/marble-studio.webp', preview:'50% 0%', credit:'', title:'Studio L.', note:'这家店把手帐的用法写在了玻璃窗上。透过一行行白色的字，能看见成摞的本子和一整面陈列架。'},
-    {area:5, src:'assets/marble-toys.webp', focus:'50% 13%', credit:'', title:'巴沙鱼玩具商店', note:'临窗的灯箱上写着“Die-Cast Toys”。下方的货架上，一盒盒玩具小车排得整整齐齐。'}
+    {area:5, src:'assets/marble-toys.webp', focus:'50% 100%', credit:'', title:'巴沙鱼玩具商店', note:'临窗的灯箱上写着“Die-Cast Toys”。下方的货架上，一盒盒玩具小车排得整整齐齐。'}
   ];
   const camera = '<svg viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>';
   let index = 0, mode = 'photo';
